@@ -529,9 +529,9 @@ const char * llama_grammar_parser::parse_sequence(
     // use UINT64_MAX as the empty value because we aligned to the proper uint64_t type so -1 can't be used
     // (though it's technically the same as -1 now)
     auto handle_repetitions = [&](uint64_t min_times, uint64_t max_times) {
-        if (min_times > max_times) {
-            throw std::runtime_error("min_times cannot be greater than max_times");
-        }
+        //if (min_times > max_times) {
+        //    throw std::runtime_error("min_times cannot be greater than max_times");
+        //}
         bool no_max = max_times == UINT64_MAX;
         if (last_sym_start == rule.size()) {
             throw std::runtime_error(std::string("expecting preceding item to */+/?/{ at ") + pos);
@@ -563,9 +563,9 @@ const char * llama_grammar_parser::parse_sequence(
             total_rules = min_times;
         }
 
-        if (n_prev_rules * total_rules > MAX_REPETITION_THRESHOLD) {
-            throw std::runtime_error("number of rules that are going to be repeated multiplied by the new repetition exceeds sane defaults, please reduce the number of repetitions or rule complexity");
-        }
+        //if (n_prev_rules * total_rules > MAX_REPETITION_THRESHOLD) {
+        //    throw std::runtime_error("number of rules that are going to be repeated multiplied by the new repetition exceeds sane defaults, please reduce the number of repetitions or rule complexity");
+        //}
 
         if (min_times == 0) {
             rule.resize(last_sym_start);
@@ -660,9 +660,9 @@ const char * llama_grammar_parser::parse_sequence(
             n_prev_rules = 1;
             rule.push_back({LLAMA_GRETYPE_RULE_REF, ref_rule_id});
         } else if (*pos == '(') { // grouping
-            if (depth >= GRAMMAR_RECURSIVE_LIMIT) {
-                throw std::runtime_error("grammar recursion depth limit exceeded (max " + std::to_string(GRAMMAR_RECURSIVE_LIMIT) + "), please reduce nesting depth");
-            }
+            //if (depth >= GRAMMAR_RECURSIVE_LIMIT) {
+            //    throw std::runtime_error("grammar recursion depth limit exceeded (max " + std::to_string(GRAMMAR_RECURSIVE_LIMIT) + "), please reduce nesting depth");
+            //}
             // parse nested alternates into synthesized rule
             pos = parse_space(pos + 1, true);
             uint32_t n_rules_before = symbol_ids.size();
@@ -721,15 +721,15 @@ const char * llama_grammar_parser::parse_sequence(
             } else {
                 throw std::runtime_error(std::string("expecting ',' at ") + pos);
             }
-            if (min_times > MAX_REPETITION_THRESHOLD) {
-                throw std::runtime_error(std::string("number of repetitions exceeds sane defaults, please reduce the number of repetitions"));
-            }
+            //if (min_times > MAX_REPETITION_THRESHOLD) {
+            //    throw std::runtime_error(std::string("number of repetitions exceeds sane defaults, please reduce the number of repetitions"));
+            //}
             if (max_times != UINT64_MAX && max_times > MAX_REPETITION_THRESHOLD) {
                 max_times = UINT64_MAX;
             }
-            if (max_times < min_times) {
-                throw std::runtime_error(std::string("incorrect number of repetitions"));
-            }
+            //if (max_times < min_times) {
+            //    throw std::runtime_error(std::string("incorrect number of repetitions"));
+            //}
             handle_repetitions(min_times, max_times);
         } else {
             break;

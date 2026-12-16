@@ -4278,7 +4278,13 @@ common_params_context common_params_parser_init(common_params & params, llama_ex
             params.speculative.synth_rates = std::move(rates);
         }
     ).set_spec().set_examples({LLAMA_EXAMPLE_SERVER, LLAMA_EXAMPLE_CLI}).set_env("LLAMA_ARG_SPEC_SYNTH_RATES"));
-
+    add_opt(common_arg(
+        {"--stream-ram"}, "N",
+        "enable SSD->RAM->GPU layer-slab streaming with N GB pinned host ring (16, 32, or 64; 0 = off)",
+        [](common_params & params, int value) {
+            params.stream_ram_gb = value;
+        }
+    ));
     add_opt(common_arg(
         {"--spec-draft-p-split", "--draft-p-split"}, "P",
         string_format("speculative decoding split probability (default: %.2f)", (double)params.speculative.draft.p_split),
