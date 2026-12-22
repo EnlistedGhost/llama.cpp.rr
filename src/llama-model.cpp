@@ -728,7 +728,7 @@ struct ggml_backend_meta_split_state llama_meta_device_get_split_state(const str
     auto get_split_segments = [&](int axis, uint32_t il) -> std::vector<std::pair<int64_t, uint32_t>> {
         if (is_glm5_next && std::regex_match(tensor_name, pattern_r_cache)) {
             // the conv state holds the q, k and v windows one after the other
-            const int64_t d_inner         = hparams.n_head(il) * hparams.n_embd_head_kda;
+            const int64_t d_inner         = static_cast<int64_t>(hparams.n_head(il)) * hparams.n_embd_head_kda;
             const int64_t conv_state_size = (hparams.ssm_d_conv - 1) * d_inner;
             if (tensor->ne[axis] != 3*conv_state_size) {
                 // replay: q, k and v histories [d_inner, window + pending], every column is a block of heads
